@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="seq_picking_subcontracting_out" model="ir.sequence">
+        <field name="name">Subcontracting Out</field>
+        <field name="code">stock.picking</field>
+        <field name="use_date_range">True</field>
+        <field name="prefix">BO%(y)s</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="seq_picking_subcontracting_in" model="ir.sequence">
+        <field name="name">Subcontracting In</field>
+        <field name="code">stock.picking</field>
+        <field name="use_date_range">True</field>
+        <field name="prefix">BI%(y)s</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="subcontracting_picking_type_out" model="stock.picking.type">
+        <field name="name">Subcontracting Out</field>
+        <field name="sequence_code">SCO</field>
+        <field name="sequence" eval="10" />
+        <field name="warehouse_id" ref="stock.warehouse0" />
+        <field name="default_location_src_id" ref="stock.stock_location_stock" />
+        <field name="show_entire_packs" eval="True" />
+        <field name="use_create_lots" eval="False" />
+        <field name="use_existing_lots" eval="True" />
+        <field name="color" eval="5" />
+        <field name="code">outgoing</field>
+        <field name="sequence_id" ref="seq_picking_subcontracting_out" />
+        <field name="show_operations" eval="True" />
+        <field name="company_id" eval="1" />
+    </record>
+    <record id="subcontracting_picking_type_in" model="stock.picking.type">
+        <field name="name">Subcontracting In</field>
+        <field name="sequence_code">SCI</field>
+        <field name="sequence" eval="10" />
+        <field name="warehouse_id" ref="stock.warehouse0" />
+        <field name="default_location_dest_id" ref="stock.stock_location_stock" />
+        <field name="show_entire_packs" eval="True" />
+        <field name="use_create_lots" eval="False" />
+        <field name="use_existing_lots" eval="True" />
+        <field name="color" eval="5" />
+        <field name="code">incoming</field>
+        <field name="sequence_id" ref="seq_picking_subcontracting_in" />
+        <field name="show_operations" eval="True" />
+        <field name="company_id" eval="1" />
+    </record>
+</odoo>

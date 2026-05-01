@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_update_wo_data_wizard" model="ir.ui.view">
+        <field name="name">Update Subcontract Workorder</field>
+        <field name="model">mrp.workorder.update</field>
+        <field name="arch" type="xml">
+            <form string="Update Subcontract Workorder">
+                <div>
+                    <field name="mrp_workorder_ids">
+                        <list>
+                            <field name="state" invisible="1" />
+                            <field name="id" />
+                            <field name="name" />
+                            <field name="workcenter_id" />
+                            <field name="production_id" />
+                            <field name="product_id" />
+                            <field name="qty_production" />
+                        </list>
+                    </field>
+                </div>
+                <group>
+                    <group>
+                        <field name="new_subcontract_ok" />
+                    </group>
+                    <group>
+                        <field name="new_subcontract_partner_id" />
+                    </group>
+                    <group>
+                        <field
+                            name="new_subcontract_product_id"
+                            domain="[('type','=', 'service'), ('purchase_ok','=', True)]"
+                        />
+                    </group>
+                    <group>
+                        <field name="new_subcontract_send_finished" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        string="Update"
+                        name="workorder_update"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-default" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_subcontract_workorder_update" model="ir.actions.act_window">
+        <field name="name">Update Subcontract Workorder</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.workorder.update</field>
+        <field name="binding_model_id" ref="model_mrp_workorder" />
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

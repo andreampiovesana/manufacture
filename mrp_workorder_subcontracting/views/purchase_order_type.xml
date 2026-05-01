@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_purchase_order_type_tree_subcontract" model="ir.ui.view">
+        <field name="name">view.purchase.order.type.tree.subcontract</field>
+        <field name="model">purchase.order.type</field>
+        <field
+            name="inherit_id"
+            ref="purchase_order_type.view_purchase_order_type_tree"
+        />
+        <field name="arch" type="xml">
+            <field name="sequence_id" position="after">
+                <field name="is_subcontracting" optional="hide" />
+                <field name="sub_out_picking_type_id" optional="hide" />
+                <field name="sub_in_picking_type_id" optional="hide" />
+            </field>
+        </field>
+    </record>
+    <record id="view_purchase_order_type_form_subcontract" model="ir.ui.view">
+        <field name="name">view.purchase.order.type.form.subcontract</field>
+        <field name="model">purchase.order.type</field>
+        <field
+            name="inherit_id"
+            ref="purchase_order_type.view_purchase_order_type_form"
+        />
+        <field name="arch" type="xml">
+            <field name="sequence_id" position="after">
+                <field name="is_subcontracting" />
+                <field
+                    name="sub_out_picking_type_id"
+                    invisible="is_subcontracting == False"
+                    required="is_subcontracting == True"
+                />
+                <field
+                    name="sub_in_picking_type_id"
+                    invisible="is_subcontracting == False"
+                    required="is_subcontracting == True"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="wizard_mrp_routing_update" model="ir.ui.view">
+        <field name="name">Update Subcontract Routing</field>
+        <field name="model">mrp.routing.update</field>
+        <field name="arch" type="xml">
+            <form string="Update Subcontract Routing">
+                <field name="routing_ids" />
+                <group>
+                    <group>
+                        <field name="new_subcontract_ok" />
+                    </group>
+                    <group>
+                        <field name="new_subcontract_partner_id" />
+                    </group>
+                    <group>
+                        <field
+                            name="new_subcontract_product_id"
+                            domain="[('type','=', 'service'), ('purchase_ok','=', True)]"
+                        />
+                    </group>
+                    <group>
+                        <field name="new_subcontract_send_finished" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        string="Update"
+                        name="routing_update"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-default" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_mrp_routing_update" model="ir.actions.act_window">
+        <field name="name">Update Subcontract Routing</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.routing.update</field>
+        <field name="binding_model_id" ref="model_mrp_routing_workcenter" />
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

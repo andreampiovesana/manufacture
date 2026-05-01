@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="purchase_order_form_sub" model="ir.ui.view">
+        <field name="name">purchase.order.form.sub</field>
+        <field name="model">purchase.order</field>
+        <field
+            name="inherit_id"
+            ref="purchase_stock.purchase_order_view_form_inherit"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']"
+                position="before"
+            >
+                <field name="picking_sub_out_ids" invisible="1" />
+                <button
+                    type="object"
+                    name="action_view_subcontract_picking_out"
+                    class="oe_stat_button"
+                    style="color:Tomato;"
+                    icon="fa-truck fa-flip-horizontal"
+                    invisible="picking_sub_out_count == 0"
+                    groups="base.group_user"
+                >
+                    <field
+                        name="picking_sub_out_count"
+                        string="To Sub"
+                        widget="statinfo"
+                    />
+                </button>
+            </xpath>
+            <field name="date_order" position="after">
+                <field name="is_subcontracting" invisible="1" />
+                <field name="mrp_subcontracting" invisible="1" />
+                <field
+                    name="subcontract_location_id"
+                    invisible="is_subcontracting == False"
+                />
+            </field>
+            <xpath
+                expr="//field[@name='order_line']/list/field[@name='product_id']"
+                position="after"
+            >
+                <field
+                    name="workorder_id"
+                    optional="hide"
+                    invisible="parent.mrp_subcontracting == False"
+                />
+                <field
+                    name="production_id"
+                    optional="hide"
+                    invisible="parent.mrp_subcontracting == False"
+                />
+                <field
+                    name="production_product_id"
+                    optional="hide"
+                    invisible="parent.mrp_subcontracting == False"
+                    domain="[('type','=', 'product'), ('purchase_ok','=', True)]"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/form//field[@name='product_id']"
+                position="after"
+            >
+                <field name="workorder_id" />
+                <field name="production_id" />
+                <field
+                    name="production_product_id"
+                    domain="[('type','=', 'product'), ('purchase_ok','=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

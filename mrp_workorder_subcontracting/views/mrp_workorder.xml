@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_mrp_production_workorder_form_view_filter_sub" model="ir.ui.view">
+        <field name="name">view_mrp_production_workorder_form_view_filter_sub</field>
+        <field name="model">mrp.workorder</field>
+        <field
+            name="inherit_id"
+            ref="mrp.view_mrp_production_workorder_form_view_filter"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter
+                    string="Subcontract"
+                    name="filter_subcontract_ok"
+                    domain="[('subcontract_ok','=', True)]"
+                />
+                <filter
+                    string="Not Subcontract"
+                    name="filter_not_subcontract_ok"
+                    domain="[('subcontract_ok','=', False)]"
+                />
+                <separator />
+                <filter
+                    string="Subcontract Assigned"
+                    name="filter_subcontract_assigned"
+                    domain="[('subcontract_line_id','!=', False)]"
+                />
+                <filter
+                    string="Subcontract To Do"
+                    name="filter_subcontract_todo"
+                    domain="[('subcontract_line_id','=', False)]"
+                />
+                <separator />
+                <!--
+                <filter
+                    string="Sent to Subcontractor"
+                    name="filter_subcontract_sent"
+                    domain="[('subcontract_sent','=', True)]"
+                />
+                <filter
+                    string="Not Sent to Subcontractor"
+                    name="filter_subcontract_not_sent"
+                    domain="[('subcontract_sent','=', False), ('subcontract_ok','=', True)]"
+                />
+-->
+                <group expand="0" string="Group By">
+                    <filter
+                        name="subcontract_ok_grp"
+                        string="Subcontract"
+                        context="{'group_by':'subcontract_ok'}"
+                    />
+                    <filter
+                        name="subcontract_partner_grp"
+                        string="Subcontractor"
+                        context="{'group_by':'subcontract_partner_id'}"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_production_workorder_form_view_inherit_sub" model="ir.ui.view">
+        <field name="name">mrp.production.work.order.form.sub</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Subcontract">
+                    <group>
+                        <group>
+                            <field name="subcontract_ok" />
+                            <field
+                                name="subcontract_product_id"
+                                domain="[('type','=', 'service'), ('purchase_ok','=', True)]"
+                            />
+                            <field name="subcontract_partner_id" />
+                            <field name="subcontract_send_finished" />
+                            <field name="subcontract_line_id" readonly="1" />
+                            <field name="subcontract_purchase_order_id" readonly="1" />
+                            <field name="subcontract_sent" readonly="1" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_production_workorder_tree_view_inherit_sub" model="ir.ui.view">
+        <field name="name">mrp.production.work.order.tree.sub</field>
+        <field name="model">mrp.workorder</field>
+        <field
+            name="inherit_id"
+            ref="mrp.mrp_production_workorder_tree_editable_view"
+        />
+        <field name="arch" type="xml">
+            <field name="workcenter_id" position="after">
+                <field name="subcontract_ok" optional="hide" />
+                <field
+                    name="subcontract_product_id"
+                    domain="[('type','=', 'service'), ('purchase_ok','=', True)]"
+                    optional="hide"
+                />
+                <field name="subcontract_partner_id" optional="hide" />
+                <field name="subcontract_send_finished" optional="hide" />
+                <field name="subcontract_line_id" optional="hide" />
+                <field name="subcontract_sent" optional="hide" />
+            </field>
+        </field>
+    </record>
+</odoo>
